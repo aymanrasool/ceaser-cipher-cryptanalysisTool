@@ -1,0 +1,1 @@
+Cryptography is the study of keeping messages secret. The Caesar cipher shifts every letter by a fixed number.
