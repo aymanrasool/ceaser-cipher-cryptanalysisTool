@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1b">
+  <meta name="description" content="Encrypt, decrypt, and analyze Caesar cipher text in your browser.">
+  <title>Caesar Lab | Cryptanalysis Workspace</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Caesar Lab home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span class="brand-copy">
+          <strong>CAESAR LAB</strong>
+          <small>CRYPTANALYSIS WORKSPACE</small>
+        </span>
+      </a>
+      <div class="shift-badge"><strong>26</strong><span>POSSIBLE<br>SHIFTS</span></div>
+    </header>
+
+    <main>
+      <nav class="tabs" role="tablist" aria-label="Caesar Lab tools">
+        <button class="tab active" id="tab-cipher" role="tab" aria-selected="true" aria-controls="panel-cipher" data-panel="cipher">Encrypt / Decrypt</button>
+        <button class="tab" id="tab-attack" role="tab" aria-selected="false" aria-controls="panel-attack" data-panel="attack">Brute Force</button>
+        <button class="tab" id="tab-frequency" role="tab" aria-selected="false" aria-controls="panel-frequency" data-panel="frequency">Letter Frequency</button>
+      </nav>
+
+      <section class="view active" id="panel-cipher" role="tabpanel" aria-labelledby="tab-cipher">
+        <div class="toolbar card">
+          <div class="key-field">
+            <label for="key">SHIFT KEY</label>
+            <input id="key" type="number" min="0" max="25" value="3">
+          </div>
+          <div class="toolbar-actions">
+            <button class="button primary" id="encrypt">Encrypt</button>
+            <button class="button primary" id="decrypt">Decrypt</button>
+            <span class="toolbar-divider" aria-hidden="true"></span>
+            <button class="button" id="open-file">Open file</button>
+            <button class="button" id="save-output">Save output</button>
+            <button class="button" id="send-to-attack">Send to attack</button>
+            <button class="button quiet" id="clear">Clear</button>
+          </div>
+          <input id="file-input" type="file" accept=".txt,text/plain" hidden>
+        </div>
+
+        <div class="editor-grid">
+          <article class="card editor-card">
+            <div class="card-heading"><label for="input-text">INPUT MESSAGE</label><span>Plain text or ciphertext</span></div>
+            <textarea id="input-text" placeholder="Type or paste a message here..." spellcheck="false"></textarea>
+          </article>
+          <article class="card editor-card">
+            <div class="card-heading"><label for="output-text">OUTPUT</label><span>Result appears here</span></div>
+            <textarea id="output-text" placeholder="Your result will appear here..." spellcheck="false"></textarea>
+          </article>
+          <article class="card steps-card">
+            <div class="card-heading"><label for="steps-text">INTERMEDIATE STEPS</label><span>Letter-by-letter calculation</span></div>
+            <textarea id="steps-text" placeholder="Run encrypt or decrypt to see the calculation..." spellcheck="false" readonly></textarea>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="panel-attack" role="tabpanel" aria-labelledby="tab-attack" hidden>
+        <article class="card attack-card">
+          <div class="section-title"><span class="accent-line"></span><div><h1>CIPHERTEXT ANALYSIS</h1><p>Try every possible shift and rank candidates by English letter frequency.</p></div></div>
+          <label class="field-label" for="cipher-text">CIPHERTEXT (KEY UNKNOWN)</label>
+          <textarea id="cipher-text" class="attack-input" placeholder="Paste encrypted text here..." spellcheck="false"></textarea>
+          <div class="attack-actions">
+            <button class="button primary" id="run-attack">Run cryptanalysis</button>
+            <p class="best-guess" id="best-guess" aria-live="polite"></p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">KEY</th><th scope="col">CHI-SQUARED</th><th scope="col">CANDIDATE PLAINTEXT</th></tr></thead>
+              <tbody id="results"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="panel-frequency" role="tabpanel" aria-labelledby="tab-frequency" hidden>
+        <article class="card frequency-card">
+          <div class="frequency-header">
+            <div><span class="eyebrow">LETTER DISTRIBUTION</span><h1>Frequency profile</h1><p>Compare ciphertext against standard English letter frequencies.</p></div>
+            <div class="legend"><span><i class="legend-swatch cipher-swatch"></i>CIPHERTEXT</span><span><i class="legend-swatch english-swatch"></i>STANDARD ENGLISH</span></div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart" aria-label="Letter frequency comparison chart"></canvas></div>
+          <p class="chart-hint" id="chart-hint">Run cryptanalysis to generate the frequency profile.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="statusbar"><span class="status-dot"></span><strong>SYSTEM</strong><span id="status" role="status" aria-live="polite">Ready. Educational use only — Caesar cipher is not secure.</span></footer>
+  </div>
+</body>
+</html>

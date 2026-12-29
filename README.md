@@ -13,6 +13,10 @@ Linux only: `sudo apt install python3-tk` if Tkinter is missing.
 3. Run `python main.py` (use `python3` on Linux/macOS).
 4. Run the tests with `python -m unittest -v`.
 
+## Browser app
+Open the browser version at https://aymanrasool.github.io/ceaser-cipher-cryptanalysisTool/.
+It runs entirely in the browser and does not require Python or an installation. The page is served by GitHub Pages from the `docs/` folder on the `main` branch.
+
 ## Sample inputs
 | Input | Action | Expected |
 |---|---|---|
